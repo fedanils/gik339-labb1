@@ -82,21 +82,28 @@ I add-funktionen adderas två tal och då returneras summan av dem.
 //Uppgift 4 
 
 const add = (num1, num2) => {
-// console.log(num1 == 0);
-// console.log(num2 === '0');
-// console.log(num2 === 0);
-// console.log(num1 == NaN);
+console.log(num1 == 0);
+console.log(num2 === '0');
+console.log(num2 === 0);
+console.log(num1 == NaN);
 
 console.log( num1 ? "truthy" : "falsy" ); 
 
-if (typeof num1 === "number" && typeof num2 === "number" && num1 !== undefined && num1 !== null && num2 !== undefined && num2 !== null) {
+if (typeof num1 === "number" && 
+    typeof num2 === "number" && 
+    num1 !== undefined && 
+    num1 !== null && 
+    num2 !== undefined && 
+    num2 !== null && 
+    Number.isFinite(num1) &&
+    Number.isFinite(num2)) {
     console.log("num1 = " + num1);
     console.log("num2 = " + num2);
     console.log("Success!");
     console.log(num1 + num2);
 } else {
-    console.log("num1 = " + num1);
-    console.log("num2 = " + num2);
+    console.log(num1);
+    console.log(num2);
     console.log("Doesn't work! You can only add numbers");
 };
 };
@@ -161,7 +168,7 @@ Där skrivs num1 och num2 ut för tydlighet och ett felmeddelande skrivs ut.
 Men det blev inte stopp den här gången så då hamnar vi i if-blocket.
 Har skrivit in variablerna i console.log() för att det ska bli tydligare vad som händer i konsolen. 
 När det kommer in i if-satsen kommer också ett "Success!"-meddelande. 
-Uträkningen kunde göras (-5 -0) och svaret skrivs ut med console.log(). Här bliv svaret -5.
+Uträkningen kunde göras (-5 + 0) och svaret skrivs ut med console.log(). Här bliv svaret -5.
 
 add(sum, 1);
 Ger falsy eftersom num1 = false. 
@@ -176,7 +183,7 @@ num1 = "0" och num2 = 3.
 add(3, "num1");
 Ger truthy eftersom num1 klarar den första jämförelsen.
 Men eftersom num2 är en sträng klarar den inte if-villkoren och hamnar i else.
-num1 = 3 och num2 = "num2".
+num1 = 3 och num2 = "num1".
 
 add(arg1, 7);
 Ger falsy eftersom num1 inte uppfyller villkoren för första jämförelsen.
@@ -204,4 +211,42 @@ Den klarar också villkoren i if och ger summan 100.
 num1 = 42 och num2 = 66.
 
 */
+
+/*
+Komplettering:
+
+Här finns svar gällande komplettering, har inte ändrat i övriga kommentarer. 
+
+- Vilka andra attribut påverkar hur scripttaggens refererade källkod laddas hem, läses in och exekveras; och när är det intressant att modulera detta?
+    
+Det var defer och att ha script längst ned i body som togs upp på föreläsningen,
+men det finns också attribut som exempelvis async som gör så att filen laddas pararellt och så fort den är redo. 
+Om inte defer används när script-taggen står i <head> så når inte js-filen elementen från html-filen. 
+Ibland efterfrågas exempelvis att script-taggen ska stå i head, olika typer av lösningar kan passa beroende på webbsida. 
+
+- Bra reflektioner avseende scoping och olika grepp för variabeldefinitioner; 
+finns det någon annan avsevärd skillnad gällande `var` jämte `const` och `let`?
+
+Det finns något som heter hoisting som gör så att deklarerade variabler flyttas till början av filen. 
+Var-variabler får värdet "undefined" men let- och const-variabler får inget värde innan de deklarerats.
+Var-variabler kan deklareras om men det kan inte let- och const-variabler. 
+Let-variabler kan dock ändra värde vilket inte const-variabler kan. 
+
+
+- I din alternativa funktionsdeklaration av `add`, vad saknas - och vilken större skillnad är i det hur denna exekverar, 
+jämte din faktiska arrowfunktion i inlämningen?
+
+Om du menar den utkommenterade add-funktionen som vi skulle skriva först så har den inga kontroller vilket kan ge fel
+och ger inte heller någon utskrift.
+Arrow-funktionen finns i en const variabel, den utkommenterade står som en funktion. Därav påverkar hoisting igen,
+const-variabler kan inte användas innan den deklarerats men det kan funktioner. 
+
+
+- I din logik i funktionen `add` - vad missar du potentiellt att testa här?
+
+Har lagt till test så för att kolla testa Infinity vilket inte heller ska släppa igenom NaN 
+vilket min tidigare kod gjorde. NaN var svårt att förstå och det var också första veckan på kursen. 
+
+
+*/ 
 
