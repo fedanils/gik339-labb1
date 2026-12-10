@@ -101,6 +101,7 @@ if (typeof num1 === "number" &&
     console.log("num2 = " + num2);
     console.log("Success!");
     console.log(num1 + num2);
+    return num1 + num2; 
 } else {
     console.log(num1);
     console.log(num2);
@@ -155,6 +156,15 @@ Den ger const num1-variabelns värde. num1 är en const och dess värde ändras 
 num1 från funktionen sparas inte och används bara där.
 3. ) 
 add(-5, num1); 
+I början av funktionen har vi flera console.log som skriver ut true/false beroende på om jämförelsen stämmer.
+Vid == kan en typomvandling göras vid jämförelsen vilket är varför === brukar rekommenderas. 
+=== jämför endast och gör ingen typomvandling.
+
+console.log(num2 === '0'); Kollar om num2 är en sträng med innehåll '0'. Detta stämmer inte och blir false. num2 har värdet 0 men är inte en sträng. 
+console.log(num1 == 0); Eftersom num1 = 5 så skrivs false ut. 
+console.log(num2 === 0); num2 som är variabeln num1 har värdet 0. Alltså visar detta true.
+console.log(num1 == NaN); num1 är inte NaN och detta visar false.
+
 Första jämförelsen (tenär operator) kollar om num1 blir truthy/falsy. 
 Sen kollas om num1-värdet som fåtts av argumentet är ett number (-5) vilket är true- Det stämmer och nästa villkor jämförs. 
 Nu kollas om num2 är ett number. num2 är variabeln const num1 vilket har värdet 0. Det är också ett number och vi går till nästa villkor. 
@@ -162,6 +172,8 @@ Då kollas att num1 inte är undefined, alltså att värdet inte saknas, efterso
 Efter det kollas att num1 inte är null, vilket inte är 0 utan tomt. Eftersom num1 har ett värde går vi vidare.
 Sem så kollas att num2 inte är undefined, vilket stämmer och efter det jämförs om num2 inte är null. 
 num2 är 0 men inte null så vi går vidare.
+num1 och num2 testar om number isFinite. Detta är true för båda och går vidare. 
+
 Alla dessa har && mellan sig vilket betyder att alla villkor måste vara true för att gå in i if-blocket. 
 Om det blivit stopp någonstans på vägen hoppar det istället till else-blocket. 
 Där skrivs num1 och num2 ut för tydlighet och ett felmeddelande skrivs ut. 
@@ -170,45 +182,48 @@ Har skrivit in variablerna i console.log() för att det ska bli tydligare vad so
 När det kommer in i if-satsen kommer också ett "Success!"-meddelande. 
 Uträkningen kunde göras (-5 + 0) och svaret skrivs ut med console.log(). Här bliv svaret -5.
 
+console.log(num1 == 0);
+console.log(num2 === '0');
+console.log(num2 === 0);
+console.log(num1 == NaN);
+
 add(sum, 1);
-Ger falsy eftersom num1 = false. 
-num2 = 1. Den hamnar i else och får felmeddelande
+Sum har värdet false. num2 = 1. Ger svaren true (typomvandling, false = 0), false, false, false, falsy (num1 = false). 
+Den hamnar i else och får felmeddelande
 efteersom den inte uppfyller inte if-villkoren.
 
 add("0", 3);
-Ger truthy eftersom num1 klarar den första jämförelsen.
+num1 = "0" och num2 = 3. Ger true(typomvandling), false, false, false, truthy. 
 Men eftersom det är en sträng klarar den inte if-villkoren och hamnar i else.
-num1 = "0" och num2 = 3.
 
 add(3, "num1");
-Ger truthy eftersom num1 klarar den första jämförelsen.
-Men eftersom num2 är en sträng klarar den inte if-villkoren och hamnar i else.
-num1 = 3 och num2 = "num1".
+num1 = 3 och num2 = "num1". Ger false, false, false false, truthy. 
+Eftersom num2 är en sträng klarar den inte if-villkoren och hamnar i else.
 
 add(arg1, 7);
-Ger falsy eftersom num1 inte uppfyller villkoren för första jämförelsen.
-arg1 saknar värdet, alltså får num1 värdet undefined.
-num2 = 7. Den klarar inte if-villkoren och hamnar i else.
+arg1 saknar värdet, alltså får num1 värdet undefined och num2 = 7. 
+Den ger false, false, false, false och falsy (num1 är undefined).
+Den klarar inte if-villkoren och hamnar i else.
 
 add(); 
-Ger falsy eftersom den inte uppfyller villkoret. 
+Ger false, false, false, false och falsy(ingen parameter gavs). 
 Både num1 och num2 är undefined eftersom funktionen inte harargument för dem.
 Den hamnar därför i else. 
 
 add(66,33);
-Ger truthy eftersom num1 uppfyller villkoren.
+num1 = 66 och num2 = 33. Ger false, false, false, false, truthy. 
 Den hamnar i if-blocket och summan blir 99.
-num1 = 66 och num2 = 33.
 
 add(44,42);
-Ger truthy eftersom num1 klarar villkoren. 
+num1 = 44 och num2 = 42. 
+Ger false, false, false, false, truthy. 
 Den klarar också if-villkoren och summan blir 86.
-num1 = 44 och num2 = 42.
 
 add(42,66);
-Ger truthy eftersom den uppfyller villkoret i jämförelsen.
+num1 = 42 och num2 = 66. 
+Ger false, false, false, false, truthy. 
 Den klarar också villkoren i if och ger summan 100.
-num1 = 42 och num2 = 66.
+
 
 */
 
