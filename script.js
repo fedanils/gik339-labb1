@@ -28,15 +28,15 @@ console.log(songPlaying);
 
 /* 
 1.)
-Den enda varibalen som nås utanför sitt block är songPlaying med datatypen var.
+Den enda varibalen som nås utanför sitt block är songPlaying med nyckelordet var.
 songPlayings utskrift ger också värdet som gavs i blocket. 
-Datatypen var ger alltså räckvidd enligt globalt kontext. 
+Var ger alltså räckvidd enligt globalt kontext. 
 De andra variablernas scope och räckvidd är inom blocket, så de nås bara där. 
 Hade de dock skapats utanför blocket hade de även nåtts inuti blocket. 
 2.)
 Försökte skriva ut variablerna med console.log() utanför och innan blocket. 
 Har kommenterat ut de som ger fel i konsolen.
-Den enda som inte ger fel är den med datatypen var som hete songPlaying.
+Den enda som inte ger fel är den med var som heter songPlaying.
 Den ger undefined i konsolen vilket betyder att variablen eller dennes värde inte finns. 
 Variablerna skapade i blocket nås alltså inte härifrån. 
 Inuti blocket, alltså där de är skapade, så kam man skriva ut alla variabler och se deras värde.
