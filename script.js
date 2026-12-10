@@ -148,7 +148,7 @@ console.log(sum);
 
 /* 
 1.) 
-Variabeler är ett sätt att spara information. Variabler har en datatyp och namn. 
+Variabeler är ett sätt att spara information. Variabler har ett nyckleord  och namn. 
 Parameter skapas i funktionen då man talar om vad som behövs. Exempelvis i add-funktionen behövs num1 och num2 för att utföra den. 
 Argument är det som förs in i parantesen när en metod anropas. Så argumenten kan ge värden till parametrar i funktioner. 
 2.) 
